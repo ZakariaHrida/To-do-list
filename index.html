@@ -1,0 +1,76 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>To Do List</title>
+
+        <!-- Modern font -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="lib/Bootstrap/bootstrap.min.css" />
+        <link rel="stylesheet" href="lib/jQuery/jquery.ui.min.css" />
+        <link rel="stylesheet" href="assets/todo.css" />
+    </head>
+
+    <body class="well">
+        <div id="container">
+
+            <div id="header">To Do List</div>
+
+            <div class="task-list task-container" id="pending" aria-label="Pending tasks">
+                <h3>Pending</h3>
+                <!--<div class="todo-task">
+                    <div class="task-header">Sample Header</div>
+                    <div class="task-date">25/06/1992</div>
+                    <div class="task-description">Lorem Ipsum Dolor Sit Amet</div>
+                </div>-->
+            </div>
+
+            <div class="task-list task-container" id="inProgress" aria-label="In progress tasks">
+                <h3>In Progress</h3>
+            </div>
+
+            <div class="task-list task-container" id="completed" aria-label="Completed tasks">
+                <h3>Completed</h3>
+            </div>
+
+            <div class="task-list task-controls">
+                <h3>Add a task</h3>
+                <form id="todo-form">
+                    <input type="text" placeholder="Title" aria-label="Task title" />
+                    <textarea placeholder="Description" aria-label="Task description"></textarea>
+                    <input type="text" id="datepicker" placeholder="Due Date (dd/mm/yyyy)" aria-label="Due date" />
+                        <div class="button-row">
+                            <input type="button" class="btn btn-primary" value="Add Task" onclick="todo.add();" />
+                            <input type="button" class="btn btn-secondary" value="Clear Data" onclick="todo.clear();" />
+                        </div>
+                    </form>
+
+                <div id="delete-div" aria-hidden="true">
+                    Drag Here to Delete
+                </div>
+            </div>
+
+            <div style="clear:both;"></div>
+
+            <script type="text/javascript" src="lib/jQuery/jquery.min.js"></script>
+            <script type="text/javascript" src="lib/Bootstrap/bootstrap.min.js"></script>
+            <script type="text/javascript" src="lib/jQuery/jquery.ui.min.js"></script>
+            <script type="text/javascript" src="assets/todo.js"></script>
+
+            <script type="text/javascript">
+                $(function(){
+                    $( "#datepicker" ).datepicker();
+                    $( "#datepicker" ).datepicker("option", "dateFormat", "dd/mm/yy");
+
+                    $(".task-container").droppable();
+                    $(".todo-task").draggable({ revert: "valid", revertDuration:200 });
+                    if (typeof todo !== 'undefined' && typeof todo.init === 'function') {
+                        todo.init();
+                    }
+                });
+            </script>
+
+        </div>
+    </body>
+</html>

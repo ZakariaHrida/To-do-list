@@ -1,0 +1,166 @@
+/* nanoscrollbar */
+.nano .pane   { background: #111; }
+.nano .slider { background: #000; }
+
+/* Palette */
+:root{
+    --black: #000000;
+    --white: #ffffff;
+    --muted-1: #0f0f0f;
+    --muted-2: #1a1a1a;
+    --muted-3: #222222;
+    --muted-4: #2f2f2f;
+    --soft-border: rgba(255,255,255,0.06);
+    --shadow: 0 8px 20px rgba(0,0,0,0.6);
+    --radius: 10px;
+    --ease: cubic-bezier(.2,.9,.2,1);
+    --transition: 260ms var(--ease);
+}
+
+/* Global */
+body{
+    background: var(--black) !important;
+    color: var(--white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#container{
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: calc(var(--radius) - 2px);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+/* Trigger entry when JS adds .loaded to body */
+body.loaded #container{ opacity: 1; transform: translateY(0); }
+
+#header{
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    margin: 4px 0 8px 0;
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* Task columns/cards */
+.task-list{
+    flex: 1 1 300px;
+    min-width: 260px;
+    background: var(--muted-1);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-sizing: border-box;
+    border: 1px solid var(--soft-border);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.task-list:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+
+.task-controls{ flex-basis: 320px; }
+
+.task-list h3{ margin: 0 0 12px 0; font-size: 20px; color: #efefef; text-align:center; }
+
+/* Inputs & buttons */
+.task-list input[type="text"], .task-list textarea{
+    width: 100%;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--soft-border);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.task-list input[type="text"]:focus, .task-list textarea:focus{ outline: none; box-shadow: 0 6px 18px rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.12); }
+
+.task-list textarea{ min-height: 80px; resize: vertical; }
+
+.btn-primary{
+    display: inline-block;
+    background: var(--white) !important;
+    color: var(--black) !important;
+    border: none !important;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.55); }
+
+.task-list input[type="button"]{ width: auto; margin-right: 8px; }
+
+/* Task card */
+.todo-task{
+    background: var(--white);
+    color: var(--black);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+    transform-origin: center top;
+}
+
+.todo-task:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+
+.todo-task > .task-header{ font-weight: 700; font-size: 16px; color: var(--black); }
+.todo-task > .task-date{ font-size: 12px; color: #666666; margin-top:6px; }
+.todo-task > .task-description{ font-size: 13px; color: #222222; margin-top:8px; }
+
+#delete-div{ display: none; background: var(--white); border: 2px dashed rgba(0,0,0,0.12); color: var(--black); padding: 12px; border-radius: 8px; text-align:center; }
+
+/* Animations for newly added tasks */
+@keyframes task-pop { from { opacity: 0; transform: translateY(8px) scale(.995); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.todo-task{ animation: task-pop 320ms var(--ease) both; }
+
+/* Responsive: stack on small screens */
+@media (max-width: 820px){
+    #container{ padding: 18px; gap: 12px; }
+    .task-list{ flex: 1 1 100%; min-width: auto; }
+    .task-controls{ order: 3; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+}
+
+/* Polished input + button row */
+.task-list input::placeholder, .task-list textarea::placeholder{ color: rgba(255,255,255,0.35); }
+.task-list input, .task-list textarea{ padding: 12px 14px; font-size: 14px; }
+.button-row{ display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.btn-secondary{ background: transparent !important; color: var(--white) !important; border: 1px solid var(--soft-border) !important; box-shadow: none; }
+.btn-secondary:hover{ transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
+
+/* Make datepicker match theme */
+.ui-datepicker, .ui-datepicker td, .ui-datepicker th, .ui-datepicker a { color: #efefef; }
+.ui-datepicker{ background: var(--muted-2); border: 1px solid rgba(255,255,255,0.04); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+.ui-widget-content { background: var(--muted-2) !important; color: #fff !important; border: 1px solid rgba(255,255,255,0.04) !important; }
+.ui-state-default { background: transparent; border: none; color: #fff; }
+.ui-state-hover { background: rgba(255,255,255,0.04); }
+
+/* Align buttons on small screens */
+@media (max-width:520px){
+    .button-row{ flex-direction: column; align-items: stretch; }
+    .button-row .btn-primary, .button-row .btn-secondary{ width: 100%; }
+}
